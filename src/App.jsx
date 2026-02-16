@@ -1,12 +1,13 @@
 import { useState, useEffect, useRef } from 'react'
 import './App.css'
+import MemoizeMarketPrice from './components/MemoizeMarketPrice'
+import { useMarketPrice } from './hooks/useMarketPrice'
 
 function App() {
-	const [price, setPrice] = useState(null)
+	// const [price, setPrice] = useState(null)
 	const reconnectRef = useRef(null)
 	const socketRef = useRef(null)
-
-	console.log('re-rendering ')
+	const { price, status } = useMarketPrice()
 
 	useEffect(() => {
 		const connectWebSocket = () => {
@@ -50,8 +51,13 @@ function App() {
 
 	return (
 		<div className='App'>
-			<h2>BTC/USDT Price</h2>
-			<p>{price ? `$${price}` : 'Loading...'}</p>
+			{/* <h2>BTC/USDT Price</h2>
+			<MemoizeMarketPrice marketPrice={price} />
+			<p>{price ? `$${price}` : 'Loading...'}</p> */}
+
+			<h2>BTC / USDT</h2>
+			<p>Status: {status}</p>
+			<h1>{price ? `$${Number(price).toFixed(2)}` : 'Loading...'}</h1>
 		</div>
 	)
 }
